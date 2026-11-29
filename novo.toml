@@ -1,6 +1,6 @@
 [package]
 name        = "sexpr-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "A reader and writer of S-expressions as KiCad writes them: lists, bare atoms and quoted strings with escapes, with the line and column of every node.  A pull scanner walks a board file of several megabytes without allocating per node, and a reader builds an arena of numbered nodes over the same bytes.  The writer quotes the way KiCad does and prints in KiCad's indentation."
 license     = "Apache-2.0"
 
@@ -18,7 +18,7 @@ category    = "encoding"
 tags        = ["sexpr", "s-expression", "kicad", "kicad_pcb", "kicad_sch", "netlist", "parser", "writer"]
 repository  = "https://github.com/novolang/sexpr-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.26.1"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.

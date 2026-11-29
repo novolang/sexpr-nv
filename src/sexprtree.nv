@@ -523,17 +523,6 @@ pub fn as_float(t: SexprTree, n: Int) -> ?Float []
 
 // ── Escapes ─────────────────────────────────────────────────────────
 
-// The value of a hexadecimal digit byte, or -1.
-fn hex_digit(b: Int) -> Int
-    if b >= '0' and b <= '9'
-        b - '0'
-    elif b >= 'a' and b <= 'f'
-        b - 'a' + 10
-    elif b >= 'A' and b <= 'F'
-        b - 'A' + 10
-    else
-        -1
-
 // The byte a one-letter escape stands for, or -1 for a letter that is
 // not an escape of its own.
 fn simple_escape(c: Int) -> Int
@@ -573,11 +562,11 @@ pub fn unquote(inner: Bytes) -> Str []
             i += 2
             if simple_escape(c) >= 0
                 list.push(out, simple_escape(c))
-            elif c == 'x' and hex_digit(bytes.byte_at(inner, i) ?? -1) >= 0
-                var v = hex_digit(bytes.byte_at(inner, i) ?? -1)
+            elif c == 'x' and ascii.hex_value(bytes.byte_at(inner, i) ?? -1) >= 0
+                var v = ascii.hex_value(bytes.byte_at(inner, i) ?? -1)
                 i += 1
-                if hex_digit(bytes.byte_at(inner, i) ?? -1) >= 0
-                    v = v * 16 + hex_digit(bytes.byte_at(inner, i) ?? -1)
+                if ascii.hex_value(bytes.byte_at(inner, i) ?? -1) >= 0
+                    v = v * 16 + ascii.hex_value(bytes.byte_at(inner, i) ?? -1)
                     i += 1
                 list.push(out, v)
             elif c >= '0' and c <= '7'
