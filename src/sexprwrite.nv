@@ -114,10 +114,6 @@ pub fn is_bare(s: Str) -> Bool []
         i += 1
     ok
 
-// The hexadecimal digit of a value from 0 to 15.
-fn hex_char(v: Int) -> Str
-    str.slice("0123456789ABCDEF", v, v + 1)
-
 // `s` between quotes, escaped.
 //
 // ```novo
@@ -150,7 +146,7 @@ fn escape_of(b: Int) -> Str
         10 => "\\n"
         13 => "\\r"
         9  => "\\t"
-        _  => "\\x" + hex_char(b / 16) + hex_char(b % 16)
+        _  => "\\x" + str.from_byte(ascii.hex_digit(b / 16, true)) + str.from_byte(ascii.hex_digit(b % 16, true))
 
 // Whether a value is a list.
 fn is_list(v: SexprValue) -> Bool

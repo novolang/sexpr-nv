@@ -1,6 +1,6 @@
 [package]
 name        = "sexpr-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "A reader and writer of S-expressions as KiCad writes them: lists, bare atoms and quoted strings with escapes, with the line and column of every node.  A pull scanner walks a board file of several megabytes without allocating per node, and a reader builds an arena of numbered nodes over the same bytes.  The writer quotes the way KiCad does and prints in KiCad's indentation."
 license     = "Apache-2.0"
 

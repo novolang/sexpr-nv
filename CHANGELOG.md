@@ -5,6 +5,12 @@ All notable changes to sexpr-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- `sexprwrite.escape_of` writes the two digits of a `\xHH` escape with `ascii.hex_digit`; the private `hex_char` is gone. The digits are the same upper-case ones. No signature changed.
+
 ## [0.1.1] — 2026-11-29
 
 ### Changed
